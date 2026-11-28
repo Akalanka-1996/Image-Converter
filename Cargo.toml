@@ -1,0 +1,16 @@
+[package]
+name = "image-converter"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+# `runtime_shaders` compiles gpui's Metal shaders when the app starts, so the
+# build works with only the Xcode Command Line Tools (no full Xcode needed).
+gpui = { version = "0.2.2", features = ["runtime_shaders"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp", "gif", "tiff", "ico", "tga", "qoi", "pnm", "rayon"] }
+
+[profile.dev.package."*"]
+# Image decoding is very slow unoptimised; build dependencies with optimisations
+# so `cargo run` stays usable during development.
+opt-level = 2
